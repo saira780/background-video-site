@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Background Video Page</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: black;
+  }
+
+  #video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #video-container video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  /* Mobile fallback image */
+  @media (max-width: 768px) {
+    #video-container video {
+      display: none;
+    }
+    #video-container .mobile-fallback {
+      display: block;
+    }
+  }
+
+  #video-container .mobile-fallback {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Overlay text/buttons */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .overlay h1 {
+    font-size: 3rem;
+    margin: 0;
+  }
+
+  .overlay p {
+    font-size: 1.5rem;
+  }
+
+  .overlay button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    background-color: rgba(255,255,255,0.3);
+    border: 2px solid white;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .overlay button:hover {
+    background-color: white;
+    color: black;
+  }
+</style>
+</head>
+<body>
+
+<div id="video-container">
+
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+    <source src="videos/video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Mobile fallback image -->
+  <img src="poster.jpg" alt="Background fallback" class="mobile-fallback">
+
+  <!-- Overlay content -->
+  <div class="overlay">
+    <h1>Welcome to Our Site</h1>
+    <p>Enjoy our seamless background video</p>
+    <button onclick="alert('Button clicked!')">Click Me</button>
+  </div>
+
+</div>
+
+</body>
+</html>
